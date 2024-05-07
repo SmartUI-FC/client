@@ -1,0 +1,38 @@
+.main-page {
+  background-color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dotted-square {
+  width: 30rem;
+  height: 30rem;
+  border: 10px dashed black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.custom-file-upload {
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+}
+
+.custom-file-upload p {
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}

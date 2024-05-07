@@ -1,6 +1,7 @@
 .top-bar-main {
-  background-color: aliceblue;
-  color: black;
+  background-color: #22272d;
+  color: white;
+  font-weight: bold;
   width: 100%;
   height: fit-content;
 }
