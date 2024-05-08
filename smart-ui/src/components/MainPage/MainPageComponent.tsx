@@ -4,30 +4,13 @@ import axios from "axios";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
 
-const MainPageComponent = () => {
+type MainPageComponentProps = {
+  onHandleImageAnaylzing: (setIsImageAnalyzingLoading: (value: boolean) => void, selectedImage: string | null) => void;
+};
+
+const MainPageComponent: React.FC<MainPageComponentProps> = ({onHandleImageAnaylzing}) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] = useState<boolean>(false);
-
-
-
-  // Scaffold function to handle the image analyze button click
-  const handleImageAnalyzeClick = () => {
-    console.log("Analyzing image");
-    setIsImageAnalyzingLoading(true);
-
-    axios.post("INSERT_ENDPOINT_URL_HERE", {
-      image: selectedImage,
-    })
-    .then((response) => {
-      console.log(response);
-      setIsImageAnalyzingLoading(false);
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-
-    
-  };
   
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,7 +42,7 @@ const MainPageComponent = () => {
         </div>
       )}
       {selectedImage ? (
-        <div className="analyze-image-button hover" onClick={handleImageAnalyzeClick}>
+        <div className="analyze-image-button hover" onClick={() => onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)}>
           <div className="button-inner">
             <h2>Analyze website image</h2>
           </div>
