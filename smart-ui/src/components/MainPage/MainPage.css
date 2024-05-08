@@ -1,15 +1,24 @@
-.main-page {
-  background-color: white;
-  height: 100vh;
+.main-page-container {
   display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-page {
+  background-color: #F1F1F1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2rem;
   justify-content: center;
   align-items: center;
 }
 
 .dotted-square {
-  width: 30rem;
-  height: 30rem;
-  border: 10px dashed black;
+  width: 25rem;
+  height: 25rem;
+  border: 6px dashed #7C7C7C;
+  border-radius: 1rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -35,4 +44,43 @@
 
 .custom-file-upload input[type="file"] {
   display: none;
+}
+
+
+.analyze-image-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #5772FF;
+  width: 25rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.analyze-image-button:active {
+  background-color: #a6b4f6;
+  transition: background-color 0.3s ease;
+}
+
+.analyze-image-button .button-inner h2{
+  color: white;
+  font-weight: 400;
+  font-size: 1.1rem;
+  user-select: none;
+}
+
+.cancel-image {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  background-color: white;
+  padding: 0.5rem;
+  border-radius: 50%;
+  /* transform: translate(50%, -50%); */
+}
+
+
+
+.hover {
+  cursor: pointer;
 }
