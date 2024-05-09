@@ -3,7 +3,7 @@ import MainPageScreen from "./screens/MainPageScreen";
 import { ReportPageScreen } from "./screens/ReportPageScreen";
 
 const App = () => {
-  return <ReportPageScreen />;
+  return <MainPageScreen />;
 };
 
 export default App;
