@@ -5,7 +5,7 @@
 }
 
 .main-page {
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -17,7 +17,7 @@
 .dotted-square {
   width: 25rem;
   height: 25rem;
-  border: 6px dashed #7C7C7C;
+  border: 6px dashed #7c7c7c;
   border-radius: 1rem;
   display: flex;
   justify-content: center;
@@ -46,12 +46,11 @@
   display: none;
 }
 
-
 .analyze-image-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #5772FF;
+  background-color: #5772ff;
   width: 25rem;
   padding: 1rem;
   border-radius: 5px;
@@ -62,7 +61,7 @@
   transition: background-color 0.3s ease;
 }
 
-.analyze-image-button .button-inner h2{
+.analyze-image-button .button-inner a {
   color: white;
   font-weight: 400;
   font-size: 1.1rem;
@@ -78,8 +77,6 @@
   border-radius: 50%;
   /* transform: translate(50%, -50%); */
 }
-
-
 
 .hover {
   cursor: pointer;

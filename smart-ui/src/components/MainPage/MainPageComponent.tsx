@@ -3,15 +3,21 @@ import "./MainPage.css";
 import axios from "axios";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
+import { Link } from "react-router-dom";
 
 type MainPageComponentProps = {
-  onHandleImageAnaylzing: (setIsImageAnalyzingLoading: (value: boolean) => void, selectedImage: string | null) => void;
+  onHandleImageAnaylzing: (
+    setIsImageAnalyzingLoading: (value: boolean) => void,
+    selectedImage: string | null
+  ) => void;
 };
 
-const MainPageComponent: React.FC<MainPageComponentProps> = ({onHandleImageAnaylzing}) => {
+const MainPageComponent: React.FC<MainPageComponentProps> = ({
+  onHandleImageAnaylzing,
+}) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] = useState<boolean>(false);
-  
+  const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] =
+    useState<boolean>(false);
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
@@ -22,15 +28,20 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({onHandleImageAnayl
   return (
     <div className="main-page">
       {selectedImage ? (
-        <div style={{position: 'relative'}}>
-          <p className="cancel-image hover shadow-md transition ease-in-out hover:scale-110 duration-300" onClick={() => setSelectedImage(null)}><IoIosClose size={30}/></p>{" "}
+        <div style={{ position: "relative" }}>
+          <p
+            className="cancel-image hover shadow-md transition ease-in-out hover:scale-110 duration-300"
+            onClick={() => setSelectedImage(null)}
+          >
+            <IoIosClose size={30} />
+          </p>{" "}
           <img className="h-[500px]" src={selectedImage} alt="Selected" />
         </div>
       ) : (
         <div className="dotted-square">
           <label htmlFor="file-upload" className="custom-file-upload">
             <p>Select or drag your website image</p>
-            <FaFile size={50}/>
+            <FaFile size={50} />
             <input
               id="file-upload"
               type="file"
@@ -42,13 +53,25 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({onHandleImageAnayl
         </div>
       )}
       {selectedImage ? (
-        <div className="analyze-image-button hover" onClick={() => onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)}>
+        <div
+          className="analyze-image-button hover"
+          onClick={() =>
+            onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)
+          }
+        >
           <div className="button-inner">
-            <h2>Analyze website image</h2>
+            <Link to={`/report`}>
+              {isImageAnalyzingLoading ? (
+                <p>Image is being analyzed...</p>
+              ) : (
+                <p>Analyze website image</p>
+              )}
+            </Link>
           </div>
         </div>
-      ) : ""
-      }
+      ) : (
+        ""
+      )}
     </div>
   );
 };
