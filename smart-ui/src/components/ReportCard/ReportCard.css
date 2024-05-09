@@ -8,6 +8,11 @@
   border-radius: 5px;
   width: 40rem;
   text-align: left;
+  transition: all 0.2s ease;
+}
+
+.report-card:hover {
+  background-color: #eeeeee;
 }
 
 .report-card-inner {
@@ -25,7 +30,7 @@
 .report-card-inner .report-info-top h2 {
   color: #434343;
   font-size: 1.5rem;
-  font-weight: 300;
+  font-weight: 200;
 }
 
 .report-card-inner .report-info-suggestions {
@@ -33,6 +38,11 @@
   opacity: 0;
   overflow: hidden;
   transition: max-height 0.6s ease-out;
+}
+
+.report-card-inner .report-info-suggestions p {
+  color: #434343;
+  font-weight: 200;
 }
 
 .report-card-inner .report-info-suggestions.show {
