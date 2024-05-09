@@ -26,7 +26,7 @@ export const ReportCard = ({
       <div className="report-card-inner">
         <div className="report-info-top">
           <h2>{reportHeader}</h2>
-          <ProgressChart percentage={progress} size={20} color="red" />
+          <ProgressChart percentage={progress} size={70} />
         </div>
         <div
           className={`report-info-suggestions ${
