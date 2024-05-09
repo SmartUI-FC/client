@@ -1,0 +1,8 @@
+.percentage-circle {
+  width: 300px;
+  height: 300px;
+}
+
+.progress {
+  transition: stroke-dashoffset 0.3s;
+}
