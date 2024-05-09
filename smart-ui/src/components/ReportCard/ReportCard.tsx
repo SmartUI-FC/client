@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ProgressChart } from "./ProgressChart/ProgressChart";
 import "./ReportCard.css";
 
@@ -19,7 +19,7 @@ export const ReportCard = ({
   };
 
   return (
-    <div
+    <button
       className="report-card hover shadow-md"
       onClick={handleShowReportSuggestions}
     >
@@ -36,6 +36,6 @@ export const ReportCard = ({
           {showReportSuggestions ? <p>{reportSuggestions}</p> : ""}
         </div>
       </div>
-    </div>
+    </button>
   );
 };

@@ -29,28 +29,28 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
     <div className="main-page">
       {selectedImage ? (
         <div style={{ position: "relative" }}>
-          <p
+          <button
             className="cancel-image hover shadow-md transition ease-in-out hover:scale-110 duration-300"
             onClick={() => setSelectedImage(null)}
           >
             <IoIosClose size={30} />
-          </p>{" "}
+          </button>{" "}
           <img className="h-[500px]" src={selectedImage} alt="Selected" />
         </div>
       ) : (
-        <div className="dotted-square">
+        <form className="dotted-square">
           <label htmlFor="file-upload" className="custom-file-upload">
             <p>Select or drag your website image</p>
             <FaFile size={50} />
-            <input
-              id="file-upload"
-              type="file"
-              className="h-full w-full"
-              accept="image/*"
-              onChange={handleImageUpload}
-            />
           </label>
-        </div>
+          <input
+            id="file-upload"
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
+          />
+        </form>
       )}
       {selectedImage ? (
         <div
