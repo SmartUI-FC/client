@@ -15,10 +15,6 @@
   background-color: #eeeeee;
 }
 
-.report-card:focus {
-  background-color: #eeeeee;
-}
-
 .report-card-inner {
   display: flex;
   flex-direction: column;

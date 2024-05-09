@@ -1,0 +1,13 @@
+.report-page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.card-image-container {
+  display: flex;
+  flex: 1;
+  gap: 4rem;
+  padding: 2rem;
+  background-color: #f1f1f1;
+}
