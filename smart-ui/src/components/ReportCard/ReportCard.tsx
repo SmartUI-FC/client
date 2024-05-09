@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ProgressChart } from "./ProgressChart/ProgressChart";
 import "./ReportCard.css";
 
