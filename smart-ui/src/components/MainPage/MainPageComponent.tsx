@@ -21,6 +21,10 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
+      sessionStorage.setItem(
+        "selectedImage",
+        URL.createObjectURL(event.target.files[0])
+      );
       setSelectedImage(URL.createObjectURL(event.target.files[0]));
     }
   };

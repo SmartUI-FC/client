@@ -15,10 +15,6 @@
   background-color: #eeeeee;
 }
 
-.report-card:focus {
-  background-color: #eeeeee;
-}
-
 .report-card-inner {
   display: flex;
   flex-direction: column;
@@ -52,12 +48,4 @@
 .report-card-inner .report-info-suggestions.show {
   max-height: 500px;
   opacity: 1;
-}
-
-.cards-group-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-  margin-right: 4%;
 }

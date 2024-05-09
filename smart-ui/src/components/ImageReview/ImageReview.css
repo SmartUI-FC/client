@@ -1,14 +1,19 @@
 .image-review {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 5%;
+  width: fit-content;
+  flex: 1;
+}
 
-    /* box-sizing: border-box; */
-
+.image-review-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+  background-color: white;
+  border-radius: 1rem;
+  width: 550px;
 }
 
 .image-review img {
-    height: 400px;
-
+  width: 100%;
+  object-fit: cover;
 }
