@@ -72,7 +72,7 @@
   transition: background-color 0.3s ease;
 }
 
-.analyze-image-button .button-inner a {
+.analyze-image-button .button-inner h2 {
   color: white;
   font-weight: 400;
   font-size: 1.1rem;

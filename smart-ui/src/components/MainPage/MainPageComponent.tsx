@@ -53,22 +53,23 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
         </form>
       )}
       {selectedImage ? (
-        <div
+        <Link
+          to="/report"
           className="analyze-image-button hover"
           onClick={() =>
             onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)
           }
         >
           <div className="button-inner">
-            <Link to={`/report`}>
+            <h2>
               {isImageAnalyzingLoading ? (
                 <p>Image is being analyzed...</p>
               ) : (
                 <p>Analyze website image</p>
               )}
-            </Link>
+            </h2>
           </div>
-        </div>
+        </Link>
       ) : (
         ""
       )}
