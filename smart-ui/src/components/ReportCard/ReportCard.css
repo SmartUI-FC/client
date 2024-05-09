@@ -1,41 +1,41 @@
 .hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .report-card {
-    padding: 0.8rem;
-    background-color: white;
-    border-radius: 5px;
-    width: 40rem;
+  padding: 0.8rem;
+  background-color: white;
+  border-radius: 5px;
+  width: 40rem;
+  text-align: left;
 }
 
 .report-card-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .report-card-inner .report-info-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .report-card-inner .report-info-top h2 {
-    color: #434343;
-    font-size: 1.5rem;
-    font-weight: 300;
+  color: #434343;
+  font-size: 1.5rem;
+  font-weight: 300;
 }
 
 .report-card-inner .report-info-suggestions {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.6s ease-out;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease-out;
 }
 
 .report-card-inner .report-info-suggestions.show {
-    max-height: 500px;
-    opacity: 1;
+  max-height: 500px;
+  opacity: 1;
 }
-
