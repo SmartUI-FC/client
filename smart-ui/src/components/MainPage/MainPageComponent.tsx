@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./MainPage.css";
-import axios from "axios";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
 import { Link } from "react-router-dom";
@@ -10,12 +9,15 @@ type MainPageComponentProps = {
     setIsImageAnalyzingLoading: (value: boolean) => void,
     selectedImage: string | null
   ) => void;
+  selectedImage: string | null;
+  setSelectedImage: (value: string | null) => void;
 };
 
 const MainPageComponent: React.FC<MainPageComponentProps> = ({
   onHandleImageAnaylzing,
+  selectedImage,
+  setSelectedImage,
 }) => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] =
     useState<boolean>(false);
 
