@@ -6,7 +6,7 @@ const MainPageContainer = () => {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   const localURL = "http://127.0.0.1:5000/scoreUi";
-  const deployURL = "https://smart-ui-api.herokuapp.com/scoreUi";
+  const deployURL = "https://smartui-server.onrender.com/scoreUi";
 
   // Scaffold function to handle the image analyze button click
   const handleImageAnalyzeClick = (
@@ -19,7 +19,7 @@ const MainPageContainer = () => {
     formData.append("image", selectedImage || "");
 
     axios
-      .post(localURL, formData, {
+      .post(deployURL, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
