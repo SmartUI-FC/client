@@ -7,10 +7,10 @@ import { Link } from "react-router-dom";
 type MainPageComponentProps = {
   onHandleImageAnaylzing: (
     setIsImageAnalyzingLoading: (value: boolean) => void,
-    selectedImage: string | null
+    selectedImage: File | null
   ) => void;
-  selectedImage: string | null;
-  setSelectedImage: (value: string | null) => void;
+  selectedImage: File | null;
+  setSelectedImage: (value: File | null) => void;
 };
 
 const MainPageComponent: React.FC<MainPageComponentProps> = ({
@@ -21,13 +21,18 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
   const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] =
     useState<boolean>(false);
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     if (event.target.files && event.target.files[0]) {
-      sessionStorage.setItem(
-        "selectedImage",
-        URL.createObjectURL(event.target.files[0])
-      );
-      setSelectedImage(URL.createObjectURL(event.target.files[0]));
+      const file = await fetch(URL.createObjectURL(event.target.files[0]))
+        .then((res) => res.blob())
+        .then(
+          (blob) =>
+            new File([blob], event.target.files[0].name, { type: blob.type })
+        );
+      sessionStorage.setItem("selectedImage", URL.createObjectURL(file));
+      setSelectedImage(file);
     }
   };
 
@@ -41,7 +46,11 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
           >
             <IoIosClose size={30} />
           </button>{" "}
-          <img className="h-[500px]" src={selectedImage} alt="Selected" />
+          <img
+            className="h-[500px]"
+            src={URL.createObjectURL(selectedImage)}
+            alt="Selected"
+          />
         </div>
       ) : (
         <form className="dotted-square">

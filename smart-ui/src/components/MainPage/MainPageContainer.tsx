@@ -3,19 +3,17 @@ import { useState } from "react";
 import axios from "axios";
 
 const MainPageContainer = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   // Scaffold function to handle the image analyze button click
   const handleImageAnalyzeClick = (
     setIsImageAnalyzingLoading: (value: boolean) => void,
-    selectedImage: string | null
+    selectedImage: File | null
   ) => {
     setIsImageAnalyzingLoading(true);
 
     const formData = new FormData();
     formData.append("image", selectedImage || "");
-
-    console.log(formData);
 
     axios
       .post("https://smartui-server.onrender.com/scoreUi", formData, {
