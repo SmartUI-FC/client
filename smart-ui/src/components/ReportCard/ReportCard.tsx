@@ -8,7 +8,7 @@ export const ReportCard = ({
   progress,
 }: {
   reportHeader: string;
-  reportSuggestions: string;
+  reportSuggestions: any[];
   progress: number;
 }) => {
   const [showReportSuggestions, setShowReportSuggestions] =
@@ -17,6 +17,8 @@ export const ReportCard = ({
   const handleShowReportSuggestions = () => {
     setShowReportSuggestions(!showReportSuggestions);
   };
+
+  console.log(reportSuggestions);
 
   return (
     <button
@@ -33,7 +35,15 @@ export const ReportCard = ({
             showReportSuggestions ? "show" : ""
           }`}
         >
-          {showReportSuggestions ? <p>{reportSuggestions}</p> : ""}
+          {showReportSuggestions ? (
+            <ul>
+              {reportSuggestions.map((suggestion: any, index: number) => (
+                <li key={index}>{reportSuggestions[index].description}</li>
+              ))}
+            </ul>
+          ) : (
+            ""
+          )}
         </div>
       </div>
     </button>

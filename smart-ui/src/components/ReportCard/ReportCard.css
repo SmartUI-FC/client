@@ -45,6 +45,10 @@
   font-weight: 200;
 }
 
+.report-card-inner .report-info-suggestions li {
+  margin-bottom: 20px;
+}
+
 .report-card-inner .report-info-suggestions.show {
   max-height: 500px;
   opacity: 1;
