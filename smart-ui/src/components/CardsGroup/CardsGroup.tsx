@@ -1,8 +1,11 @@
-import React from "react";
+import { useLocation } from "react-router-dom";
 import { ReportCard } from "../ReportCard/ReportCard";
 import "./CardsGroup.css";
 
 export const CardsGroup = () => {
+  const location = useLocation();
+  const data = location.state?.data;
+
   const cardsInfo = [
     {
       reportHeader: "Components visual alignment",
@@ -23,6 +26,8 @@ export const CardsGroup = () => {
       progress: 25,
     },
   ];
+
+  console.log(data);
 
   return (
     <div className="cards-group-container">

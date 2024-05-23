@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "./MainPage.css";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
-import { Link } from "react-router-dom";
 
 type MainPageComponentProps = {
   onHandleImageAnaylzing: (
@@ -68,8 +67,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
         </form>
       )}
       {selectedImage ? (
-        <Link
-          to="/report"
+        <button
           className="analyze-image-button hover"
           onClick={() =>
             onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)
@@ -84,7 +82,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
               )}
             </h2>
           </div>
-        </Link>
+        </button>
       ) : (
         ""
       )}

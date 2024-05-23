@@ -1,12 +1,16 @@
 import MainPageComponent from "./MainPageComponent";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const MainPageContainer = () => {
+  const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   const localURL = "http://127.0.0.1:5000/scoreUi";
   const deployURL = "https://smartui-server.onrender.com/scoreUi";
+
+  var data;
 
   // Scaffold function to handle the image analyze button click
   const handleImageAnalyzeClick = (
@@ -25,8 +29,10 @@ const MainPageContainer = () => {
         },
       })
       .then((response) => {
-        console.log(response.data);
+        // console.log(response.data);
+        data = response.data;
         setIsImageAnalyzingLoading(false);
+        navigate("/report", { state: { data } });
       })
       .catch((error) => {
         console.log(error);
