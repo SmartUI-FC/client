@@ -18,8 +18,6 @@ export const ReportCard = ({
     setShowReportSuggestions(!showReportSuggestions);
   };
 
-  console.log(reportSuggestions);
-
   return (
     <button
       className="report-card hover shadow-md"
@@ -37,9 +35,24 @@ export const ReportCard = ({
         >
           {showReportSuggestions ? (
             <ul>
-              {reportSuggestions.map((suggestion: any, index: number) => (
-                <li key={index}>{reportSuggestions[index].description}</li>
-              ))}
+              {(() => {
+                const seenDescriptions = new Set();
+                return reportSuggestions.map(
+                  (suggestion: any, index: number) => {
+                    if (
+                      reportHeader === "Visual Alignment Scorer" &&
+                      index > 2
+                    ) {
+                      return null;
+                    }
+                    if (!seenDescriptions.has(suggestion.description)) {
+                      seenDescriptions.add(suggestion.description);
+                      return <li key={index}>{suggestion.description}</li>;
+                    }
+                    return null;
+                  }
+                );
+              })()}
             </ul>
           ) : (
             ""

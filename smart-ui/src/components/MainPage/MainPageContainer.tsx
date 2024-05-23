@@ -29,7 +29,6 @@ const MainPageContainer = () => {
         },
       })
       .then((response) => {
-        // console.log(response.data);
         data = response.data;
         setIsImageAnalyzingLoading(false);
         navigate("/report", { state: { data } });

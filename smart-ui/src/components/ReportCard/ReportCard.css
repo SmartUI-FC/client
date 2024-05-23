@@ -49,6 +49,11 @@
   margin-bottom: 20px;
 }
 
+.report-card-inner .report-info-suggestions ul {
+  list-style: disc;
+  padding-left: 30px;
+}
+
 .report-card-inner .report-info-suggestions.show {
   max-height: 500px;
   opacity: 1;
