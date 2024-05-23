@@ -6,8 +6,6 @@ export const CardsGroup = () => {
   const location = useLocation();
   const data = location.state?.data;
 
-  console.log(data);
-
   return (
     <div className="cards-group-container">
       {data.modular_scores.map((modular_score: any, index: number) => {
@@ -18,7 +16,6 @@ export const CardsGroup = () => {
           .trim();
 
         const reportSuggestions = modular_score.warnings;
-        console.log(reportSuggestions);
 
         const progress = modular_score.score * 100; // Assuming you need to scale the score
         const roundedScore = Math.round(progress);
