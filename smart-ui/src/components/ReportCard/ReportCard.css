@@ -34,6 +34,7 @@
 }
 
 .report-card-inner .report-info-suggestions {
+  padding-top: 20px;
   max-height: 0;
   opacity: 0;
   overflow: hidden;
