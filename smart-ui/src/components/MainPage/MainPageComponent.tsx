@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./MainPage.css";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
+import Loading from "../Loading/Loading";
 
 type MainPageComponentProps = {
   onHandleImageAnaylzing: (
@@ -37,6 +38,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
 
   return (
     <div className="main-page">
+      {isImageAnalyzingLoading ? <Loading /> : ""}
       {selectedImage ? (
         <div style={{ position: "relative" }}>
           <button

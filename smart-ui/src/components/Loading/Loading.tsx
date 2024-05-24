@@ -2,7 +2,7 @@ import "./Loading.css";
 
 const Loading = () => {
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center">
+    <div className="w-[100svw] h-[100svh] fixed z-20 flex flex-col justify-center items-center bg-[#f1f1f1]">
       {/* Wrapper */}
       <div className="relative">
         {/* <!-- Display SVG --> */}
