@@ -8,7 +8,7 @@ export const ReportCard = ({
   progress,
 }: {
   reportHeader: string;
-  reportSuggestions: string;
+  reportSuggestions: any[];
   progress: number;
 }) => {
   const [showReportSuggestions, setShowReportSuggestions] =
@@ -33,7 +33,30 @@ export const ReportCard = ({
             showReportSuggestions ? "show" : ""
           }`}
         >
-          {showReportSuggestions ? <p>{reportSuggestions}</p> : ""}
+          {showReportSuggestions ? (
+            <ul>
+              {(() => {
+                const seenDescriptions = new Set();
+                return reportSuggestions.map(
+                  (suggestion: any, index: number) => {
+                    if (
+                      reportHeader === "Visual Alignment Scorer" &&
+                      index > 2
+                    ) {
+                      return null;
+                    }
+                    if (!seenDescriptions.has(suggestion.description)) {
+                      seenDescriptions.add(suggestion.description);
+                      return <li key={index}>{suggestion.description}</li>;
+                    }
+                    return null;
+                  }
+                );
+              })()}
+            </ul>
+          ) : (
+            ""
+          )}
         </div>
       </div>
     </button>

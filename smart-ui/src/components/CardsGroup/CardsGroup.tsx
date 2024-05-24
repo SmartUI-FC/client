@@ -1,38 +1,31 @@
-import React from "react";
+import { useLocation } from "react-router-dom";
 import { ReportCard } from "../ReportCard/ReportCard";
 import "./CardsGroup.css";
 
 export const CardsGroup = () => {
-  const cardsInfo = [
-    {
-      reportHeader: "Components visual alignment",
-      reportSuggestions:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore et magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      progress: 50,
-    },
-    {
-      reportHeader: "Color consistency",
-      reportSuggestions:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore et magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      progress: 100,
-    },
-    {
-      reportHeader: "Font consistency",
-      reportSuggestions:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore et magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      progress: 25,
-    },
-  ];
+  const location = useLocation();
+  const data = location.state?.data;
 
   return (
     <div className="cards-group-container">
-      {cardsInfo.map((cardInfo, index) => {
+      {data.modular_scores.map((modular_score: any, index: number) => {
+        // Create variables inside the map method
+        const reportHeader = modular_score.name;
+        const spacedReportHeader = reportHeader
+          .replace(/([A-Z])/g, " $1")
+          .trim();
+
+        const reportSuggestions = modular_score.warnings;
+
+        const progress = modular_score.score * 100; // Assuming you need to scale the score
+        const roundedScore = Math.round(progress);
+
         return (
           <ReportCard
             key={index}
-            reportHeader={cardInfo.reportHeader}
-            reportSuggestions={cardInfo.reportSuggestions}
-            progress={cardInfo.progress}
+            reportHeader={spacedReportHeader}
+            reportSuggestions={reportSuggestions}
+            progress={roundedScore}
           />
         );
       })}

@@ -34,6 +34,7 @@
 }
 
 .report-card-inner .report-info-suggestions {
+  padding-top: 20px;
   max-height: 0;
   opacity: 0;
   overflow: hidden;
@@ -43,6 +44,15 @@
 .report-card-inner .report-info-suggestions p {
   color: #434343;
   font-weight: 200;
+}
+
+.report-card-inner .report-info-suggestions li {
+  margin-bottom: 20px;
+}
+
+.report-card-inner .report-info-suggestions ul {
+  list-style: disc;
+  padding-left: 30px;
 }
 
 .report-card-inner .report-info-suggestions.show {
