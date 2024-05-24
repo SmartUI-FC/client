@@ -1,25 +1,21 @@
-import React, { useState } from "react";
 import "./MainPage.css";
 import { FaFile } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
 
 type MainPageComponentProps = {
-  onHandleImageAnaylzing: (
-    setIsImageAnalyzingLoading: (value: boolean) => void,
-    selectedImage: File | null
-  ) => void;
+  onHandleImageAnaylzing: (selectedImage: File | null) => void;
   selectedImage: File | null;
   setSelectedImage: (value: File | null) => void;
+  isImageAnalyzingLoading: boolean;
+  setIsImageAnalyzingLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const MainPageComponent: React.FC<MainPageComponentProps> = ({
   onHandleImageAnaylzing,
   selectedImage,
   setSelectedImage,
+  isImageAnalyzingLoading,
 }) => {
-  const [isImageAnalyzingLoading, setIsImageAnalyzingLoading] =
-    useState<boolean>(false);
-
   const handleImageUpload = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -69,9 +65,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
       {selectedImage ? (
         <button
           className="analyze-image-button hover"
-          onClick={() =>
-            onHandleImageAnaylzing(setIsImageAnalyzingLoading, selectedImage)
-          }
+          onClick={() => onHandleImageAnaylzing(selectedImage)}
         >
           <div className="button-inner">
             <h2>

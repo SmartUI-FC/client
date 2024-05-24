@@ -3,7 +3,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const MainPageContainer = () => {
+type MainPageContainerProps = {
+  isImageAnalyzingLoading: boolean;
+  setIsImageAnalyzingLoading: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+const MainPageContainer = (props: MainPageContainerProps) => {
   const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
@@ -14,10 +19,10 @@ const MainPageContainer = () => {
 
   // Scaffold function to handle the image analyze button click
   const handleImageAnalyzeClick = (
-    setIsImageAnalyzingLoading: (value: boolean) => void,
+    // setIsImageAnalyzingLoading: (value: boolean) => void,
     selectedImage: File | null
   ) => {
-    setIsImageAnalyzingLoading(true);
+    props.setIsImageAnalyzingLoading(true);
 
     const formData = new FormData();
     formData.append("image", selectedImage || "");
@@ -30,7 +35,7 @@ const MainPageContainer = () => {
       })
       .then((response) => {
         data = response.data;
-        setIsImageAnalyzingLoading(false);
+        props.setIsImageAnalyzingLoading(false);
         navigate("/report", { state: { data } });
       })
       .catch((error) => {
@@ -43,6 +48,8 @@ const MainPageContainer = () => {
       onHandleImageAnaylzing={handleImageAnalyzeClick}
       selectedImage={selectedImage}
       setSelectedImage={setSelectedImage}
+      isImageAnalyzingLoading={props.isImageAnalyzingLoading}
+      setIsImageAnalyzingLoading={props.setIsImageAnalyzingLoading}
     />
   );
 };
