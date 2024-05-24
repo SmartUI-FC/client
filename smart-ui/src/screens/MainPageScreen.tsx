@@ -10,7 +10,7 @@ const MainPageScreen = () => {
   return (
     <div className="main-page-container">
       {isImageAnalyzingLoading ? (
-        <Loading />
+        <Loading setIsImageAnalyzingLoading={setIsImageAnalyzingLoading} />
       ) : (
         <>
           <TopBar />

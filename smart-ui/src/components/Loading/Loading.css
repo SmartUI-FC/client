@@ -48,3 +48,11 @@
   animation: fadeInOut 1.4s infinite ease-in-out both;
   animation-delay: 0.4s;
 }
+
+.cancel-button {
+  background-color: #fff;
+  padding: 10px;
+  padding-left: 60px;
+  padding-right: 60px;
+  border-radius: 10px;
+}

@@ -1,6 +1,10 @@
 import "./Loading.css";
 
-const Loading = () => {
+type LoadingProps = {
+  setIsImageAnalyzingLoading: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+const Loading = ({ setIsImageAnalyzingLoading }: LoadingProps) => {
   return (
     <div className="w-[100svw] h-[100svh] fixed z-20 flex flex-col justify-center items-center bg-[#f1f1f1]">
       {/* Wrapper */}
@@ -32,6 +36,14 @@ const Loading = () => {
         <div className="w-4 h-4 bg-black rounded-full dot-2"></div>
         <div className="w-4 h-4 bg-black rounded-full dot-3"></div>
       </div>
+
+      {/* Cancel button */}
+      <button
+        className="cancel-button mt-[60px] hover:scale-105 transition ease-in-out duration-300"
+        onClick={() => setIsImageAnalyzingLoading(false)}
+      >
+        Cancelar
+      </button>
     </div>
   );
 };
