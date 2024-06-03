@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import TopBar from "../components/TopBar/TopBar";
 import { CardsGroup } from "../components/CardsGroup/CardsGroup";
 import ImageReview from "../components/ImageReview/ImageReview";
@@ -9,14 +9,23 @@ export const ReportPageScreen = () => {
 
   React.useEffect(() => {
     setImage(sessionStorage.getItem("selectedImage"));
+
+    const timer = setTimeout(() => {
+      document
+        .getElementById("cards-group")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }, 1000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <div className="report-page-container">
       <TopBar />
       <div className="card-image-container">
-        <CardsGroup />
         <ImageReview image={image} />
+        <div id="cards-group">
+          <CardsGroup />
+        </div>
       </div>
     </div>
   );

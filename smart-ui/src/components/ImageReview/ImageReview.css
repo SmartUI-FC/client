@@ -1,5 +1,6 @@
 .image-review {
   width: fit-content;
+  align-self: center;
   flex: 1;
 }
 
@@ -10,10 +11,8 @@
   padding: 0.8rem;
   background-color: white;
   border-radius: 1rem;
-  width: 550px;
 }
 
 .image-review img {
-  width: 100%;
   object-fit: cover;
 }
