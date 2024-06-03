@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React from "react";
 import TopBar from "../components/TopBar/TopBar";
 import { CardsGroup } from "../components/CardsGroup/CardsGroup";
 import ImageReview from "../components/ImageReview/ImageReview";
