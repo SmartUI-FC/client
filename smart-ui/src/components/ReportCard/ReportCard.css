@@ -6,7 +6,7 @@
   padding: 0.8rem;
   background-color: white;
   border-radius: 5px;
-  width: 40rem;
+  /* width: 40rem; */
   text-align: left;
   transition: all 0.2s ease;
 }
