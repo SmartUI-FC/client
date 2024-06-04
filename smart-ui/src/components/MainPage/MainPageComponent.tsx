@@ -33,6 +33,13 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
 
   return (
     <div className="main-page">
+      <div>
+        <h2 className="text-4xl font-medium">
+          <span className="text-[#0049AD] font-bold">Analyze</span> and{" "}
+          <span className="text-[#0049AD] font-bold">score</span> your website
+          images
+        </h2>
+      </div>
       {selectedImage ? (
         <div style={{ position: "relative" }}>
           <button
@@ -48,9 +55,9 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
           />
         </div>
       ) : (
-        <form className="dotted-square">
+        <form className="dotted-square hover:scale-105 transition ease-in-out duration-300">
           <label htmlFor="file-upload" className="custom-file-upload">
-            <p>Select or drag your website image</p>
+            <p className="font-light">Select or drag your website image</p>
             <FaFile size={50} />
           </label>
           <input

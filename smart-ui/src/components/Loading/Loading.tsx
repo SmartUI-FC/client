@@ -30,7 +30,7 @@ const Loading = ({ setIsImageAnalyzingLoading }: LoadingProps) => {
           </svg>
         </div>
       </div>
-      <h2 className="loading-text">Analyzing image</h2>
+      <h2 className="loading-text">Your image is being analized</h2>
       <div className="space-x-2 flex">
         <div className="w-4 h-4 bg-black rounded-full dot-1"></div>
         <div className="w-4 h-4 bg-black rounded-full dot-2"></div>
