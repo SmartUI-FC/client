@@ -36,6 +36,7 @@ const MainPageContainer = (props: MainPageContainerProps) => {
       .then((response) => {
         data = response.data;
         props.setIsImageAnalyzingLoading(false);
+        console.log(response.data);
         navigate("/report", { state: { data } });
       })
       .catch((error) => {
