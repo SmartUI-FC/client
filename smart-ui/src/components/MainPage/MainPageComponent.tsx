@@ -1,4 +1,5 @@
 import "./MainPage.css";
+import React, { useState } from "react";
 import { FaFileImage } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
 
@@ -31,13 +32,17 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
     }
   };
 
+  const [isLoading, setIsLoading] = useState(false);
+
   return (
     <div className="main-page">
-      <div>
-        <h2 className="text-4xl font-normal">
-          <span className="text-[#0049AD] font-bold">Analyze</span> and{" "}
-          <span className="text-[#0049AD] font-bold">score</span> your website
-          images
+      <div className="text-center">
+        <h1 className="text-4xl font-bold">
+          <span className="text-[#0049AD] font-bold">UI Scorer</span> for Web
+          Pages
+        </h1>{" "}
+        <h2 className="text-xl font-normal mt-5">
+          Analyze and score your website images
         </h2>
       </div>
       {selectedImage ? (
@@ -70,20 +75,30 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
         </form>
       )}
       {selectedImage ? (
-        <button
-          className="analyze-image-button hover shadow-md transition ease-in-out hover:scale-110 duration-300"
-          onClick={() => onHandleImageAnaylzing(selectedImage)}
-        >
-          <div className="button-inner">
-            <h2>
-              {isImageAnalyzingLoading ? (
-                <p>Image is being analyzed...</p>
-              ) : (
-                <p>Analyze website image</p>
-              )}
-            </h2>
-          </div>
-        </button>
+        isLoading ? (
+          <span className="loading-icon"></span>
+        ) : (
+          <button
+            className="analyze-image-button hover shadow-md transition ease-in-out hover:scale-110 duration-300"
+            onClick={() => {
+              setIsLoading(true);
+              setTimeout(() => {
+                onHandleImageAnaylzing(selectedImage);
+                setIsLoading(false);
+              }, 1300);
+            }}
+          >
+            <div className="button-inner">
+              <h2>
+                {isImageAnalyzingLoading ? (
+                  <p>Image is being analyzed...</p>
+                ) : (
+                  <p>Analyze website image</p>
+                )}
+              </h2>
+            </div>
+          </button>
+        )
       ) : (
         ""
       )}

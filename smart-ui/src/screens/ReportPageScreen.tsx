@@ -23,7 +23,7 @@ export const ReportPageScreen = () => {
       <TopBar />
       <div className="card-image-container">
         <ImageReview image={image} />
-        <div id="cards-group">
+        <div id="cards-group" className="mt-9 mx-10">
           <CardsGroup />
         </div>
       </div>
