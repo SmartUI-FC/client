@@ -19,7 +19,7 @@ export const ProgressChart = ({
     percentage < 40 ? "#FBD7D7" : percentage < 70 ? "#F8FBD7" : "#E2FBD7";
 
   const progressColor =
-    percentage < 40 ? "#B53434" : percentage < 70 ? "#B59134" : "#34B53A";
+    percentage < 40 ? "#B53434" : percentage < 70 ? "#B59134" : "#6aa84f";
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100">

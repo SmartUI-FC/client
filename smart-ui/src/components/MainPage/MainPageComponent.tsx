@@ -1,5 +1,5 @@
 import "./MainPage.css";
-import { FaFile } from "react-icons/fa";
+import { FaFileImage } from "react-icons/fa";
 import { IoIosClose } from "react-icons/io";
 
 type MainPageComponentProps = {
@@ -34,7 +34,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
   return (
     <div className="main-page">
       <div>
-        <h2 className="text-4xl font-medium">
+        <h2 className="text-4xl font-normal">
           <span className="text-[#0049AD] font-bold">Analyze</span> and{" "}
           <span className="text-[#0049AD] font-bold">score</span> your website
           images
@@ -55,10 +55,10 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
           />
         </div>
       ) : (
-        <form className="dotted-square hover:scale-105 transition ease-in-out duration-300">
-          <label htmlFor="file-upload" className="custom-file-upload">
-            <p className="font-light">Select or drag your website image</p>
-            <FaFile size={50} />
+        <form className="dotted-square drag-button hover:scale-105 transition ease-in-out duration-300">
+          <label htmlFor="file-upload" className="custom-file-upload text-md">
+            <p className="font-light">Select your image file</p>
+            <FaFileImage size={35} />
           </label>
           <input
             id="file-upload"
@@ -71,7 +71,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
       )}
       {selectedImage ? (
         <button
-          className="analyze-image-button hover"
+          className="analyze-image-button hover shadow-md transition ease-in-out hover:scale-110 duration-300"
           onClick={() => onHandleImageAnaylzing(selectedImage)}
         >
           <div className="button-inner">
