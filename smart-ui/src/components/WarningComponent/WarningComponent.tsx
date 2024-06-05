@@ -35,7 +35,7 @@ const WarningComponent: React.FC<WarningComponentProps> = ({
       {fontsDetected < 4 && fontsDetected > 1 && (
         <p className="mb-[10px]">
           Great! Having a variety from one to three fonts is a great option for
-          your design.
+          your design
         </p>
       )}
       <p>{warningDescription}</p>
