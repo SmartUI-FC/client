@@ -6,6 +6,8 @@ export const CardsGroup = () => {
   const location = useLocation();
   const data = location.state?.data;
 
+  console.log(data);
+
   return (
     <div className="cards-group-container">
       {data.modular_scores.map((modular_score: any, index: number) => {

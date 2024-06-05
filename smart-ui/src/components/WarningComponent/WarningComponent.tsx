@@ -2,11 +2,13 @@ import { useState } from "react";
 import "./WarningComponent.css";
 
 interface WarningComponentProps {
+  fontsDetected: number;
   warningDescription: string;
   suggestedColors: number[][];
 }
 
 const WarningComponent: React.FC<WarningComponentProps> = ({
+  fontsDetected,
   warningDescription,
   suggestedColors,
 }) => {
@@ -25,6 +27,11 @@ const WarningComponent: React.FC<WarningComponentProps> = ({
 
   return (
     <div className="warning-container">
+      {fontsDetected > 0 && (
+        <p className="mb-[10px]">
+          Fonts detected: <span className="font-bold">{fontsDetected}</span>
+        </p>
+      )}
       <p>{warningDescription}</p>
       {suggestedColors && (
         <div className="color-suggestion">

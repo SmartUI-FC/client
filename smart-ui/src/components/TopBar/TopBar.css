@@ -1,6 +1,6 @@
 .top-bar-main {
-  background-color: #22272d;
-  color: white;
+  background-color: white; /* Dark Blue */
+  color: #1d2127; /* Alice Blue, for contrast */
   font-weight: bold;
   width: 100%;
   height: fit-content;

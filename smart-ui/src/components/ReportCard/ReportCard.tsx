@@ -26,7 +26,7 @@ export const ReportCard = ({
     >
       <div className="report-card-inner">
         <div className="report-info-top">
-          <h2>{reportHeader}</h2>
+          <h2 className="text-[#0049AD] font-bold">{reportHeader}</h2>
           <ProgressChart percentage={progress} size={50} />
         </div>
         <div
@@ -54,6 +54,7 @@ export const ReportCard = ({
                             key={suggestion.index}
                             warningDescription={suggestion.description}
                             suggestedColors={suggestion?.colors_suggested}
+                            fontsDetected={suggestion?.fonts_detected}
                           />
                         );
                       }
