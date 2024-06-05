@@ -32,8 +32,14 @@ const WarningComponent: React.FC<WarningComponentProps> = ({
           Fonts detected: <span className="font-bold">{fontsDetected}</span>
         </p>
       )}
+      {fontsDetected < 4 && fontsDetected > 1 && (
+        <p className="mb-[10px]">
+          Great! Having a variety from one to three fonts is a great option for
+          your design.
+        </p>
+      )}
       <p>{warningDescription}</p>
-      {suggestedColors && (
+      {suggestedColors && suggestedColors.length > 0 && (
         <div className="color-suggestion">
           <p>Suggested colors:</p>
           {suggestedColors.map((color, index) => (
