@@ -11,9 +11,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
       <Routes>
-        {/* <Route path="/" element={<MainPageScreen />} />
-        <Route path="/report/:id?" element={<ReportPageScreen />} /> */}
-        <Route path="" element={<ReportPageScreen />} />
+        <Route path="/" element={<MainPageScreen />} />
+        <Route path="/report/:id?" element={<ReportPageScreen />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

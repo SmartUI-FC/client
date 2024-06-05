@@ -1,31 +1,39 @@
 import React from "react";
 import TopBar from "../components/TopBar/TopBar";
+import { useLocation } from "react-router-dom";
 import { CardsGroup } from "../components/CardsGroup/CardsGroup";
 import ImageReview from "../components/ImageReview/ImageReview";
 import "./ReportPageScreen.css";
 import image from "./imgonline-com-ua-Compressed-1ZK1OktF5BP6.jpg";
 
 export const ReportPageScreen = () => {
-  // const [image, setImage] = React.useState<string | null>(null);
+  const [image, setImage] = React.useState<string | null>(null);
+  const location = useLocation();
+  const data = location.state?.data;
 
-  // React.useEffect(() => {
-  //   setImage(sessionStorage.getItem("selectedImage"));
+  const locations = data.modular_scores[0].warnings.flatMap(
+    (warning: any) => warning.locations
+  );
+  // console.log(locations);
 
-  //   const timer = setTimeout(() => {
-  //     document
-  //       .getElementById("cards-group")
-  //       ?.scrollIntoView({ behavior: "smooth" });
-  //   }, 1000);
-  //   return () => clearTimeout(timer);
-  // }, []);
+  React.useEffect(() => {
+    setImage(sessionStorage.getItem("selectedImage"));
+
+    const timer = setTimeout(() => {
+      document
+        .getElementById("cards-group")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="report-page-container">
       <TopBar />
       <div className="card-image-container">
-        <ImageReview image={image} />
+        <ImageReview image={image} locations={locations} />
         <div id="cards-group" className="mt-9 mx-10">
-          {/* <CardsGroup /> */}
+          <CardsGroup />
         </div>
       </div>
     </div>
