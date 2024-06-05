@@ -54,6 +54,7 @@ export const ReportCard = ({
                             key={suggestion.index}
                             warningDescription={suggestion.description}
                             suggestedColors={suggestion?.colors_suggested}
+                            fontsDetected={suggestion?.fonts_detected}
                           />
                         );
                       }

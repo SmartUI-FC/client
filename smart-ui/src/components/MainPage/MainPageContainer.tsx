@@ -28,7 +28,7 @@ const MainPageContainer = (props: MainPageContainerProps) => {
     formData.append("image", selectedImage || "");
 
     axios
-      .post(deployURL, formData, {
+      .post(localURL, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
