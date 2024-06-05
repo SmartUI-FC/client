@@ -15,10 +15,15 @@ export const ReportPageScreen = () => {
     (warning: any) => warning.locations
   );
 
-  const uniqueLocations = Array.from(
-    new Set(locations.map((location: any) => JSON.stringify(location)))
-  ).map((location: any) => JSON.parse(location));
-  // console.log(locations);
+  var uniqueLocations: any[] = [];
+
+  if (locations[0] !== undefined) {
+    console.log(locations);
+    uniqueLocations = Array.from(
+      new Set(locations.map((location: any) => JSON.stringify(location)))
+    ).map((location: any) => JSON.parse(location));
+    // console.log(locations);
+  }
 
   React.useEffect(() => {
     setImage(sessionStorage.getItem("selectedImage"));
