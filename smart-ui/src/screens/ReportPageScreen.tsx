@@ -14,6 +14,10 @@ export const ReportPageScreen = () => {
   const locations = data.modular_scores[0].warnings.flatMap(
     (warning: any) => warning.locations
   );
+
+  const uniqueLocations = Array.from(
+    new Set(locations.map((location: any) => JSON.stringify(location)))
+  ).map((location: any) => JSON.parse(location));
   // console.log(locations);
 
   React.useEffect(() => {
@@ -31,7 +35,7 @@ export const ReportPageScreen = () => {
     <div className="report-page-container">
       <TopBar />
       <div className="card-image-container">
-        <ImageReview image={image} locations={locations} />
+        <ImageReview image={image} locations={uniqueLocations} />
         <div id="cards-group" className="mt-9 mx-10">
           <CardsGroup />
         </div>
