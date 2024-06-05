@@ -29,6 +29,12 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
         );
       sessionStorage.setItem("selectedImage", URL.createObjectURL(file));
       setSelectedImage(file);
+      const timer = setTimeout(() => {
+        document
+          .getElementById("analyze-button")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 0);
+      return () => clearTimeout(timer);
     }
   };
 
@@ -42,7 +48,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
           Pages
         </h1>{" "}
         <h2 className="text-xl font-normal mt-5">
-          Analyze and score your website images
+          Analyze and score your website images with AI
         </h2>
       </div>
       {selectedImage ? (
@@ -79,6 +85,7 @@ const MainPageComponent: React.FC<MainPageComponentProps> = ({
           <span className="loading-icon"></span>
         ) : (
           <button
+            id="analyze-button"
             className="analyze-image-button hover shadow-md transition ease-in-out hover:scale-110 duration-300"
             onClick={() => {
               setIsLoading(true);
